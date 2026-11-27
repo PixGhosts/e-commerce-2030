@@ -1,23 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Deck } from "@/components/deck/Deck";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "O‘zbekiston e-commerce 2020–2030 — interaktiv taqdimot" },
+      { name: "description", content: "Uzbekistan e-commerce 2020–2030: market, logistics, fintech, regulation and Korean tech solutions — in UZ, RU, EN, KAA, KO." },
+      { property: "og:title", content: "Uzbekistan E-commerce 2020–2030" },
+      { property: "og:description", content: "Interactive 14-slide presentation in 5 languages." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Deck,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
