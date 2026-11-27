@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep slide sources and chart values in a shared browser-safe deck data module so translations, charts and print output use the same references.
+- Render the complete translated deck for native printing, independent of the active screen slide, so browser print always includes all pages.
+- Use the shared Button for presentation controls and semantic CSS tokens for theme roles so controls and colors stay consistent.

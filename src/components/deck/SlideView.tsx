@@ -3,10 +3,9 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, LabelList, ResponsiveCon
 import { ArrowRight, FileDown, RotateCcw } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { Dict, Slide } from "@/i18n/translations";
+import { Button } from "@/components/ui/button";
+import { growth, forecast } from "./data";
 import { CountUp, Glass, itemV, listV } from "./parts";
-
-const growth = [["2020", 1.0], ["2021", 3.2], ["2022", 7.5], ["2023", 13.4], ["2024", 18.1], ["2025", 22.6]].map(([y, v]) => ({ y, v }));
-const forecast = [{ y: "2025", v: 1.8, l: "$1.8" }, { y: "2027", v: 2.2, l: "$2.2" }, { y: "2030", v: 2.75, l: "$2.5–3.0+" }];
 
 function Header({ s }: { s: Slide }) {
   return (
@@ -22,8 +21,8 @@ function StatCards({ s, cols }: { s: Slide; cols: string }) {
   return (
     <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${cols}`}>
       {s.cards.map((c, i) => (
-        <Glass key={i}>
-          {c.value && <div className="text-gradient font-display text-3xl font-bold lg:text-4xl"><CountUp value={c.value} /></div>}
+        <Glass key={i} className="stat-card">
+          {c.value && <div className="stat-value text-gradient text-3xl font-bold lg:text-4xl"><CountUp value={c.value} /></div>}
           <h3 className="mt-2 text-base font-semibold lg:text-lg">{c.title}</h3>
           {c.text && <p className="mt-2 text-sm leading-relaxed text-muted-foreground lg:text-base">{c.text}</p>}
         </Glass>
@@ -32,9 +31,9 @@ function StatCards({ s, cols }: { s: Slide; cols: string }) {
   );
 }
 
-function Chart({ kind }: { kind: "growth" | "forecast" }) {
+function Chart({ kind, print = false }: { kind: "growth" | "forecast"; print?: boolean }) {
   const mobile = useIsMobile();
-  const h = mobile ? 220 : 300;
+  const h = print ? 240 : mobile ? 220 : 300;
   const axis = { stroke: "var(--muted-foreground)", fontSize: mobile ? 10 : 12, tickLine: false, axisLine: false };
   return (
     <ResponsiveContainer width="100%" height={h}>
@@ -43,7 +42,7 @@ function Chart({ kind }: { kind: "growth" | "forecast" }) {
           <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.6} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0} /></linearGradient></defs>
           <CartesianGrid stroke="var(--border)" vertical={false} />
           <XAxis dataKey="y" {...axis} /><YAxis {...axis} width={40} />
-          <Area type="monotone" dataKey="v" stroke="var(--primary)" strokeWidth={3} fill="url(#ga)" animationDuration={1600}>
+          <Area type="monotone" dataKey="v" stroke="var(--primary)" strokeWidth={3} fill="url(#ga)" isAnimationActive={!print} animationDuration={1200}>
             <LabelList dataKey="v" position="top" fill="var(--foreground)" fontSize={mobile ? 10 : 12} />
           </Area>
         </AreaChart>
@@ -52,7 +51,7 @@ function Chart({ kind }: { kind: "growth" | "forecast" }) {
           <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" /><stop offset="100%" stopColor="var(--secondary)" /></linearGradient></defs>
           <CartesianGrid stroke="var(--border)" vertical={false} />
           <XAxis dataKey="y" {...axis} /><YAxis {...axis} width={40} domain={[0, 3.2]} />
-          <Bar dataKey="v" fill="url(#gb)" radius={[10, 10, 0, 0]} animationDuration={1600}>
+          <Bar dataKey="v" fill="url(#gb)" radius={[6, 6, 0, 0]} isAnimationActive={!print} animationDuration={1200}>
             <LabelList dataKey="l" position="top" fill="var(--foreground)" fontSize={mobile ? 10 : 13} />
           </Bar>
         </BarChart>
@@ -63,12 +62,12 @@ function Chart({ kind }: { kind: "growth" | "forecast" }) {
 
 function Chain({ steps }: { steps: string[] }) {
   return (
-    <motion.div variants={itemV} className="mb-6 flex flex-col items-stretch lg:flex-row lg:items-center">
+    <motion.div variants={itemV} className="logistics-chain mb-6 flex flex-col items-stretch lg:flex-row lg:items-center">
       {steps.map((st, i) => (
-        <div key={i} className="flex flex-col items-center lg:flex-1 lg:flex-row">
+        <div key={i} className="chain-step flex flex-col items-center lg:flex-1 lg:flex-row">
           <div className="glass w-full px-4 py-3 text-center text-sm font-semibold lg:text-base">{st}</div>
           {i < steps.length - 1 && (
-            <div className="relative h-8 w-px bg-border lg:h-px lg:w-12 lg:shrink-0">
+            <div className="chain-connector relative h-8 w-px bg-border lg:h-px lg:w-12 lg:shrink-0">
               <motion.span className="absolute left-1/2 size-2 -translate-x-1/2 rounded-full bg-primary shadow-[var(--shadow-glow)] lg:hidden"
                 animate={{ top: ["0%", "100%"], opacity: [0, 1, 0] }} transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.3 }} />
               <motion.span className="absolute top-1/2 hidden size-2 -translate-y-1/2 rounded-full bg-primary lg:block"
@@ -81,30 +80,27 @@ function Chain({ steps }: { steps: string[] }) {
   );
 }
 
-export function SlideView({ s, i, ui, onStart, onHome, onPdf }: { s: Slide; i: number; ui: Dict["ui"]; onStart?: () => void; onHome?: () => void; onPdf?: () => void }) {
+export function SlideView({ s, i, ui, onStart, onHome, onPdf, print = false }: { s: Slide; i: number; ui: Dict["ui"]; onStart?: () => void; onHome?: () => void; onPdf?: () => void; print?: boolean }) {
   if (i === 0)
     return (
-      <motion.div variants={listV} initial="hidden" animate="show" className="flex min-h-[70vh] flex-col justify-center lg:h-full">
+      <motion.div variants={listV} initial="hidden" animate="show" className="slide-content flex flex-col justify-center">
         <motion.p variants={itemV} className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-primary">{s.kicker}</motion.p>
         <motion.h1 variants={itemV} className="max-w-5xl text-3xl font-bold leading-[1.1] sm:text-5xl xl:text-6xl">
           <span className="text-gradient">{s.title}</span>
         </motion.h1>
         <motion.p variants={itemV} className="mt-6 max-w-3xl text-base text-muted-foreground sm:text-lg lg:text-xl">{s.subtitle}</motion.p>
-        <motion.button variants={itemV} whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={onStart}
-          className="mt-10 inline-flex w-fit items-center gap-3 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-[var(--shadow-glow)]">
-          {s.cta} <ArrowRight className="size-5" />
-        </motion.button>
+        {onStart && <Button asChild variant="accent" className="slide-actions mt-10 h-auto w-fit rounded-full px-7 py-4"><motion.button variants={itemV} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onStart}>{s.cta}<ArrowRight className="size-5" /></motion.button></Button>}
       </motion.div>
     );
 
   return (
-    <motion.div variants={listV} initial="hidden" animate="show" className="flex flex-col lg:h-full lg:justify-center">
+    <motion.div variants={listV} initial="hidden" animate="show" className="slide-content flex flex-col lg:justify-center">
       <Header s={s} />
       {(i === 1 || i === 11) && (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+        <div className="chart-grid grid grid-cols-1 gap-4 lg:grid-cols-5">
           <Glass className="lg:col-span-3">
             <p className="mb-2 text-sm text-muted-foreground">{s.chartTitle}</p>
-            <Chart kind={i === 1 ? "growth" : "forecast"} />
+            <Chart kind={i === 1 ? "growth" : "forecast"} print={print} />
           </Glass>
           <div className="lg:col-span-2"><StatCards s={s} cols="lg:grid-cols-2" /></div>
         </div>
@@ -127,10 +123,10 @@ export function SlideView({ s, i, ui, onStart, onHome, onPdf }: { s: Slide; i: n
         </>
       )}
       {i === 9 && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="swot-grid grid grid-cols-1 gap-4 sm:grid-cols-2">
           {s.cards.map((c, k) => (
-            <Glass key={k}>
-              <h3 className="flex items-center gap-3 text-lg font-semibold"><span className="text-gradient font-display text-2xl">{"SWOT"[k]}</span>{c.title}</h3>
+            <Glass key={k} className={["swot-s", "swot-w", "swot-o", "swot-t"][k] ?? ""}>
+              <h3 className="flex items-center gap-3 text-lg font-semibold"><span className="swot-letter font-display text-2xl">{"SWOT"[k]}</span>{c.title}</h3>
               <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground lg:text-base">{c.items?.map((t, n) => <li key={n}>• {t}</li>)}</ul>
             </Glass>
           ))}
@@ -143,9 +139,9 @@ export function SlideView({ s, i, ui, onStart, onHome, onPdf }: { s: Slide; i: n
             <p className="text-lg font-semibold leading-snug sm:text-xl lg:text-2xl"><span className="text-gradient">“</span>{s.conclusion}<span className="text-gradient">”</span></p>
           </motion.div>
           {onHome && (
-            <motion.div variants={itemV} className="mt-6 flex flex-wrap gap-3">
-              <motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onHome} className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-semibold"><RotateCcw className="size-4" />{s.cta}</motion.button>
-              <motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onPdf} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-[var(--shadow-glow)]"><FileDown className="size-4" />{s.cta2}</motion.button>
+            <motion.div variants={itemV} className="slide-actions mt-6 flex flex-wrap gap-3">
+              <Button asChild variant="outline" className="rounded-full"><motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onHome}><RotateCcw className="size-4" />{s.cta}</motion.button></Button>
+              <Button asChild variant="accent" className="rounded-full"><motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onPdf}><FileDown className="size-4" />{s.cta2}</motion.button></Button>
             </motion.div>
           )}
         </>
