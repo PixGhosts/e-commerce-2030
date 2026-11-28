@@ -223,3 +223,17 @@
 }
 .print-number { display: none; }
 @media print { .print-number { display: inline; } }
+.slide-content h3 { font-family: var(--font-sans); }
+.chart-grid .stat-card { padding: 20px; }
+.chart-grid .stat-card h3 { font-size: 16px; line-height: 1.35; }
+.chart-grid .stat-card p { font-size: 14px; line-height: 1.5; }
+@media (min-width: 1024px) {
+  .chart-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .chart-grid > * { grid-column: auto; }
+  .chart-grid .stat-value { font-size: 30px; }
+}
+@media print {
+  .chart-grid .stat-card { padding: 14px; }
+  .chart-grid .stat-card p { font-size: 12px; }
+  .chart-grid .stat-value { font-size: 25px; }
+}
