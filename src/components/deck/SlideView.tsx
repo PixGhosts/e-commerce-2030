@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, XAxis, YAxis } from "recharts";
-import { ArrowRight, FileDown, RotateCcw } from "lucide-react";
+import { FileDown, RotateCcw, Phone, Mail } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { Dict, Slide } from "@/i18n/translations";
 import { Button } from "@/components/ui/button";
-import { growth, forecast } from "./data";
+import { growth, forecast, AUTHOR } from "./data";
 import { CountUp, Glass, itemV, listV } from "./parts";
 
 function Header({ s }: { s: Slide }) {
   return (
-    <motion.div variants={itemV} className="mb-6 lg:mb-8">
+    <motion.div variants={itemV} className="slide-heading mb-6 lg:mb-8">
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-primary">{s.kicker}</p>
       <h2 className="text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl xl:text-5xl">{s.title}</h2>
       {s.subtitle && <p className="mt-3 text-base text-muted-foreground lg:text-lg">{s.subtitle}</p>}
@@ -17,12 +17,12 @@ function Header({ s }: { s: Slide }) {
   );
 }
 
-function StatCards({ s, cols }: { s: Slide; cols: string }) {
+function StatCards({ s, cols, print = false }: { s: Slide; cols: string; print?: boolean }) {
   return (
     <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${cols}`}>
       {s.cards.map((c, i) => (
         <Glass key={i} className="stat-card">
-          {c.value && <div className="stat-value text-gradient text-3xl font-bold lg:text-4xl"><CountUp value={c.value} /></div>}
+          {c.value && <div className="stat-value text-gradient text-3xl font-bold lg:text-4xl"><CountUp value={c.value} staticValue={print} /></div>}
           <h3 className="mt-2 text-base font-semibold lg:text-lg">{c.title}</h3>
           {c.text && <p className="mt-2 text-sm leading-relaxed text-muted-foreground lg:text-base">{c.text}</p>}
         </Glass>
@@ -80,16 +80,32 @@ function Chain({ steps }: { steps: string[] }) {
   );
 }
 
-export function SlideView({ s, i, ui, onStart, onHome, onPdf, print = false }: { s: Slide; i: number; ui: Dict["ui"]; onStart?: () => void; onHome?: () => void; onPdf?: () => void; print?: boolean }) {
+export function SlideView({ s, i, ui, onHome, onPdf, print = false }: { s: Slide; i: number; ui: Dict["ui"]; onHome?: () => void; onPdf?: () => void; print?: boolean }) {
+  if (i === 15) return (
+    <motion.div variants={listV} initial="hidden" animate="show" className="slide-content">
+      <motion.div variants={itemV} className="glass national-cover contact-card">
+        <motion.p variants={itemV} className="mb-5 text-sm font-semibold text-primary">{s.kicker}</motion.p>
+        <motion.h2 variants={itemV} className="contact-name text-foreground">{AUTHOR.name}</motion.h2>
+        <motion.div variants={itemV} className="mt-8 flex flex-col items-center gap-4">
+          <a href={AUTHOR.phoneUrl} className="inline-flex items-center gap-3 text-base text-muted-foreground transition-colors hover:text-primary"><Phone className="size-5 text-primary" />{AUTHOR.phone}</a>
+          <a href={AUTHOR.emailUrl} className="inline-flex max-w-full items-center gap-3 break-all text-base text-muted-foreground transition-colors hover:text-primary"><Mail className="size-5 shrink-0 text-primary" />{AUTHOR.email}</a>
+        </motion.div>
+        {!print && <motion.div variants={itemV} className="slide-actions mt-10 flex flex-wrap justify-center gap-3">
+          <Button variant="outline" onClick={onHome}><RotateCcw className="size-4" />{s.cta}</Button>
+          <Button onClick={onPdf}><FileDown className="size-4" />{s.cta2}</Button>
+        </motion.div>}
+      </motion.div>
+    </motion.div>
+  );
   if (i === 0)
     return (
-      <motion.div variants={listV} initial="hidden" animate="show" className="slide-content flex flex-col justify-center">
+      <motion.div variants={listV} initial="hidden" animate="show" className="slide-content national-cover flex flex-col items-center justify-center">
         <motion.p variants={itemV} className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-primary">{s.kicker}</motion.p>
         <motion.h1 variants={itemV} className="max-w-5xl text-3xl font-bold leading-[1.1] sm:text-5xl xl:text-6xl">
           <span className="text-gradient">{s.title}</span>
         </motion.h1>
         <motion.p variants={itemV} className="mt-6 max-w-3xl text-base text-muted-foreground sm:text-lg lg:text-xl">{s.subtitle}</motion.p>
-        {onStart && <Button asChild variant="accent" className="slide-actions mt-10 h-auto w-fit rounded-full px-7 py-4"><motion.button variants={itemV} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onStart}>{s.cta}<ArrowRight className="size-5" /></motion.button></Button>}
+
       </motion.div>
     );
 
@@ -102,16 +118,16 @@ export function SlideView({ s, i, ui, onStart, onHome, onPdf, print = false }: {
             <p className="mb-2 text-sm text-muted-foreground">{s.chartTitle}</p>
             <Chart kind={i === 1 ? "growth" : "forecast"} print={print} />
           </Glass>
-          <div className="lg:col-span-2"><StatCards s={s} cols="lg:grid-cols-2" /></div>
+          <div className="lg:col-span-2"><StatCards s={s} print={print} cols="lg:grid-cols-2" /></div>
         </div>
       )}
-      {[2, 5, 6].includes(i) && <StatCards s={s} cols="lg:grid-cols-4" />}
-      {[3, 7, 13].includes(i) && <StatCards s={s} cols="lg:grid-cols-3" />}
-      {i === 4 && (<><Chain steps={s.chain ?? []} /><StatCards s={s} cols="lg:grid-cols-3" /></>)}
-      {i === 10 && <StatCards s={s} cols="lg:grid-cols-3" />}
+      {[2, 5, 6].includes(i) && <StatCards s={s} print={print} cols="lg:grid-cols-4" />}
+      {[3, 7, 13].includes(i) && <StatCards s={s} print={print} cols="lg:grid-cols-3" />}
+      {i === 4 && (<><Chain steps={s.chain ?? []} /><StatCards s={s} print={print} cols="lg:grid-cols-3" /></>)}
+      {i === 10 && <StatCards s={s} print={print} cols="lg:grid-cols-3" />}
       {i === 8 && s.table && (
         <>
-          <motion.div variants={itemV} className="glass overflow-x-auto p-2">
+          <motion.div variants={itemV} className="country-table glass hidden overflow-x-auto p-2 sm:block">
             <table className="w-full min-w-[720px] text-left text-sm lg:text-base">
               <thead><tr>{s.table.headers.map((h, k) => <th key={k} className={`p-3 font-semibold text-primary ${k === 0 ? "sticky left-0 bg-popover" : ""}`}>{h}</th>)}</tr></thead>
               <tbody>{s.table.rows.map((r, k) => (
@@ -119,6 +135,9 @@ export function SlideView({ s, i, ui, onStart, onHome, onPdf, print = false }: {
               ))}</tbody>
             </table>
           </motion.div>
+          <div className="mobile-country-cards grid grid-cols-1 gap-3 sm:hidden">
+            {s.table.rows.map((row, k) => <Glass key={k}><h3 className="font-semibold text-primary">{row[0]}</h3><dl className="mt-3 space-y-2">{row.slice(1).map((value, j) => <div key={j} className="flex justify-between gap-4 text-sm"><dt className="text-muted-foreground">{s.table?.headers[j + 1]}</dt><dd className="max-w-[60%] text-right font-medium">{value}</dd></div>)}</dl></Glass>)}
+          </div>
           <Glass className="mt-4"><p className="text-base font-semibold lg:text-lg"><span className="text-gradient">→ </span>{s.conclusion}</p></Glass>
         </>
       )}
@@ -127,23 +146,18 @@ export function SlideView({ s, i, ui, onStart, onHome, onPdf, print = false }: {
           {s.cards.map((c, k) => (
             <Glass key={k} className={["swot-s", "swot-w", "swot-o", "swot-t"][k] ?? ""}>
               <h3 className="flex items-center gap-3 text-lg font-semibold"><span className="swot-letter font-display text-2xl">{"SWOT"[k]}</span>{c.title}</h3>
-              <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground lg:text-base">{c.items?.map((t, n) => <li key={n}>• {t}</li>)}</ul>
+              <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground lg:text-base">{c.items?.map((t, n) => <motion.li variants={itemV} key={n}>• {t}</motion.li>)}</ul>
             </Glass>
           ))}
         </div>
       )}
       {i === 14 && (
         <>
-          <StatCards s={s} cols="lg:grid-cols-3" />
+          <StatCards s={s} print={print} cols="lg:grid-cols-3" />
           <motion.div variants={itemV} className="glass mt-5 border-primary/40 p-6 lg:p-8">
             <p className="text-lg font-semibold leading-snug sm:text-xl lg:text-2xl"><span className="text-gradient">“</span>{s.conclusion}<span className="text-gradient">”</span></p>
           </motion.div>
-          {onHome && (
-            <motion.div variants={itemV} className="slide-actions mt-6 flex flex-wrap gap-3">
-              <Button asChild variant="outline" className="rounded-full"><motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onHome}><RotateCcw className="size-4" />{s.cta}</motion.button></Button>
-              <Button asChild variant="accent" className="rounded-full"><motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onPdf}><FileDown className="size-4" />{s.cta2}</motion.button></Button>
-            </motion.div>
-          )}
+
         </>
       )}
       {i === 12 && (

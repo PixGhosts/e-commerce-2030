@@ -14,7 +14,6 @@ export const kaa: Dict = {
       "kicker": "Elektron sawda • 2020–2030",
       "title": "Ózbekstan elektron sawdası",
       "subtitle": "2020–2030: jergilikli bazardan ekonomikanıń ósiw faktorına • 5 jılda 22,7 ese ósiw • 2030-jılǵa $2,5+ milliard múmkinshilik • Coupang, Naver hám Kakao texnologiyaları",
-      "cta": "Prezentaciyanı baslaw",
       "cards": []
     },
     {
@@ -69,7 +68,7 @@ export const kaa: Dict = {
           "text": "Ózin-ózi bánt etkenler hám kishi hám orta biznes my.gov.uz arqalı 5 minutta dizimnen ótedi, mámleket xızmetleriniń >90% i onlayn"
         }
       ],
-      "subtitle": "Dáslepki prezentaciyadaǵı tallaw bahaları; ayırım kórsetkishlerdi bólek tastıyıqlaw kerek."
+      "subtitle": "Demografiya, tólemler hám sanlı xızmetler talaptı keńeytedi."
     },
     {
       "kicker": "Qatnasıwshılar",
@@ -91,14 +90,14 @@ export const kaa: Dict = {
           "text": "Alif Shop, Olcha.uz, ZoodMall hám Texnomart: elektronika hám bólip tólew; ortasha buyırtpa qunı $80–150"
         }
       ],
-      "subtitle": "Dáslepki prezentaciyadaǵı tallaw bahaları; ayırım kórsetkishlerdi bólek tastıyıqlaw kerek."
+      "subtitle": "Jergilikli platformalar hám xalıqaralıq operatorlar arasındaǵı báseki."
     },
     {
       "kicker": "Logistika",
-      "title": "Logistika hám bajıxana qoymaları",
+      "title": "Logistika hám bajıxana qoymaxanaları",
       "chain": [
         "Import / Satıwshı",
-        "Bajıxana qoyması (2026–2028)",
+        "Bajıxana qoymaxanası (2026–2028)",
         "Buyırtpanı tayarlaw",
         "Jetkeriw / Kuryer",
         "Satıp alıwshı"
@@ -111,16 +110,16 @@ export const kaa: Dict = {
         },
         {
           "value": "15–30%",
-          "title": "Bajıxana qoymaları (2026–2028)",
+          "title": "Bajıxana qoymaxanaları (2026–2028)",
           "text": "Tawar satılǵanǵa shekem bajıxana tólemlerin keyinge qaldırıw aylanba qarjınıń 15–30% in saqlap qaladı."
         },
         {
           "value": "100 mıń m²",
-          "title": "Qoymalar",
+          "title": "Qoymaxanalar",
           "text": "Quwatlar buyırtpa ózine túser bahasındaǵı logistika úlesin 18% den 9–11% ke shekem azaytadı"
         }
       ],
-      "subtitle": "Dáslepki prezentaciyadaǵı tallaw bahaları; ayırım kórsetkishlerdi bólek tastıyıqlaw kerek."
+      "subtitle": "Bajıxana qoymaxanaları hám aymaqlıq jetkeriw tarmaǵı."
     },
     {
       "kicker": "Fintex",
@@ -147,7 +146,7 @@ export const kaa: Dict = {
           "text": "15% (2020-jıl) den 55%+ (2025–2026-jıl) ke ósti, satıp alınbaw 18% ke azaydı"
         }
       ],
-      "subtitle": "Dáslepki prezentaciyadaǵı tallaw bahaları; ayırım kórsetkishlerdi bólek tastıyıqlaw kerek."
+      "subtitle": "Bólip tólew hám sanlı tólemler satıp alıwdı ózgertedi."
     },
     {
       "kicker": "Basqarıw",
@@ -156,7 +155,7 @@ export const kaa: Dict = {
       "cards": [
         {
           "value": "4%",
-          "title": "Aylanbadan salıq",
+          "title": "Aylanıstan alınatuǵın salıq",
           "text": "Elektron sawda subyektleri ushın"
         },
         {
@@ -196,7 +195,7 @@ export const kaa: Dict = {
           "text": "Abu Saxiy, Úrikzor, Malika bazarlarınan sawda orınları marketpleyslerge shıqtı, tabıs +30–60%"
         }
       ],
-      "subtitle": "Dáslepki prezentaciyadaǵı tallaw bahaları; ayırım kórsetkishlerdi bólek tastıyıqlaw kerek."
+      "subtitle": "Dástúriy sawdadan kóp kanallı satıwǵa ótiw."
     },
     {
       "kicker": "Oraylıq Aziya",
@@ -270,7 +269,7 @@ export const kaa: Dict = {
           "items": [
             "Úlestiń 22% ke shekem 5 ese ósiwi",
             "Ǵárezsiz Mámleketler Doslıǵı ǵa toqımashılıq/agro eksportı (150+ million auditoriya)",
-            "Bajıxana qoymaları (2026–2028)",
+            "Bajıxana qoymaxanaları (2026–2028)",
             "Azıq-awqat hám dárilerdi onlayn satıw jılına 60%+ ósiwi"
           ]
         },
@@ -283,7 +282,7 @@ export const kaa: Dict = {
           ]
         }
       ],
-      "subtitle": "Dáslepki prezentaciyadaǵı tallaw bahaları; ayırım kórsetkishlerdi bólek tastıyıqlaw kerek."
+      "subtitle": "Bazardıń kúshli hám hálsiz tárepleri, múmkinshilikleri hám qáwipleri."
     },
     {
       "kicker": "Múmkinshilikler",
@@ -297,7 +296,7 @@ export const kaa: Dict = {
         {
           "value": "300 000+ m²",
           "title": "Aymaqlıq buyırtpa orayları",
-          "text": "Wálayatlarda qoymalar jetispewshiligi, óziniń aqlawı 18–24 ay"
+          "text": "Wálayatlarda qoymaxanalar jetispewshiligi, óziniń aqlawı 18–24 ay"
         },
         {
           "value": "$3–5 milliard",
@@ -320,7 +319,7 @@ export const kaa: Dict = {
           "text": "Qıtay, Oraylıq Aziya hám Ǵárezsiz Mámleketler Doslıǵı arasında"
         }
       ],
-      "subtitle": "Dáslepki prezentaciyadaǵı tallaw bahaları; ayırım kórsetkishlerdi bólek tastıyıqlaw kerek."
+      "subtitle": "Toqımashılıq ónimleri, keptirilgen miyweler hám kárxanalar aralıq sawda."
     },
     {
       "kicker": "Boljaw",
@@ -391,18 +390,16 @@ export const kaa: Dict = {
           "text": "IT Park jeńillikleri: korporativ salıq 0%, jeke shaxs dáramat salıǵı 7,5%. Platformalardı Oraylıq Aziyadaǵı 80+ million tutınıwshıǵa keńeytiw hám 2030-jılǵı $2,5+ milliard scenariyge úles qosıw."
         }
       ],
-      "subtitle": "Dáslepki prezentaciyadaǵı tallaw bahaları; ayırım kórsetkishlerdi bólek tastıyıqlaw kerek."
+      "subtitle": "Bultlı ónimler, tólem integraciyaları hám aymaqlıq keńeyiw."
     },
     {
       "kicker": "Juwmaq • 2026–2030",
       "title": "Ózbekstan: ósiwdiń jańa basqıshı ushın múmkinshilikler",
       "conclusion": "Oraylıq Aziya elektron sawdasınıń keleshegi búgin Ózbekstanda qurılmaqta — texnologiyalar tezligin jergilikli bazardı tereń túsiniw menen birlestirgenler jeńiske erisedi",
-      "cta": "Prezentaciya basına",
-      "cta2": "PDF formatında eksportlaw",
       "cards": [
         {
           "value": "5 ese",
-          "title": "5 ese ósiw múmkinshiligi",
+          "title": "Ósiw múmkinshiligi",
           "text": "Usaq sawdadaǵı úlestiń uzaq múddette 15–22% ke jetiw múmkinshiligi; 37 millionnan artıq xalıq ushın 2030-jılǵa $2,5+ milliard scenariy. Bul 2030-jıl úlesiniń rásmiy boljawı emes."
         },
         {
@@ -416,6 +413,13 @@ export const kaa: Dict = {
           "text": "Jaqın 2–3 jıl aymaqlıq buyırtpanı tayarlaw hám jetkeriw, kárxanalar aralıq platformalar hám shegaralar aralıq eksportta jańa jetekshilerdi belgileydi"
         }
       ]
+    },
+    {
+      "kicker": "Tayarlawshı:",
+      "title": "Azizbek Yuliboev",
+      "cta": "Basına",
+      "cta2": "PDF júklew",
+      "cards": []
     }
   ]
 };

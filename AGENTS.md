@@ -32,3 +32,5 @@ use the editor.
 - Keep slide sources and chart values in a shared browser-safe deck data module so translations, charts and print output use the same references.
 - Render the complete translated deck for native printing, independent of the active screen slide, so browser print always includes all pages.
 - Use the shared Button for presentation controls and semantic CSS tokens for theme roles so controls and colors stay consistent.
+
+- Fit overfull desktop slide content within its available viewport using a shared measured wrapper; keep mobile content natural-sized and scrollable for readability.

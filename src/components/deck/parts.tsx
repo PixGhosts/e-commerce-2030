@@ -1,20 +1,20 @@
 import { animate, motion, useMotionValue, useReducedMotion, type Variants } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 
-export const listV: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
-export const itemV: Variants = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 140, damping: 20 } } };
+export const listV: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } };
+export const itemV: Variants = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 140, damping: 20 } } };
 
 export function Glass({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <motion.div variants={itemV} whileHover={{ y: -3 }} className={`glass p-5 lg:p-6 ${className}`}>{children}</motion.div>;
 }
 
-export function CountUp({ value }: { value: string }) {
+export function CountUp({ value, staticValue = false }: { value: string; staticValue?: boolean }) {
   const mv = useMotionValue(0);
   const reduced = useReducedMotion();
   const [txt, setTxt] = useState(value);
   useEffect(() => {
     const raw = value.match(/\d[\d\s.,]*\d|\d/)?.[0];
-    if (!raw || reduced) { setTxt(value); return; }
+    if (!raw || reduced || staticValue) { setTxt(value); return; }
     const fraction = raw.match(/[.,](\d{1,2})$/)?.[1];
     const decimals = fraction?.length ?? 0;
     const sep = decimals ? raw.charAt(raw.length - decimals - 1) : "";
@@ -29,6 +29,6 @@ export function CountUp({ value }: { value: string }) {
     });
     const animation = animate(mv, target, { duration: 1.1, ease: [0.16, 1, 0.3, 1] });
     return () => { animation.stop(); unsub(); };
-  }, [value, mv, reduced]);
-  return <span className="tabular-nums"><span className="screen-only">{txt}</span><span className="print-number">{value}</span></span>;
+  }, [value, mv, reduced, staticValue]);
+  return <span className="tabular-nums">{staticValue ? value : txt}</span>;
 }

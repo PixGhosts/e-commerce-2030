@@ -14,7 +14,6 @@ export const uz: Dict = {
       "kicker": "Elektron tijorat • 2020–2030",
       "title": "O‘zbekiston elektron tijorati",
       "subtitle": "2020–2030: mahalliy bozordan iqtisodiyotning o‘sish omiliga • 5 yilda 22,7 barobar o‘sish • 2030-yilga $2,5+ milliard salohiyat • Coupang, Naver va Kakao texnologiyalari",
-      "cta": "Taqdimotni boshlash",
       "cards": []
     },
     {
@@ -69,7 +68,7 @@ export const uz: Dict = {
           "text": "O‘zini o‘zi band qilganlar va kichik va o‘rta biznes my.gov.uz orqali 5 daqiqada ro‘yxatdan o‘tadi, davlat xizmatlarining >90% i onlayn"
         }
       ],
-      "subtitle": "Dastlabki taqdimotdagi tahliliy baholar; ayrim ko‘rsatkichlarni alohida tasdiqlash zarur."
+      "subtitle": "Demografiya, to‘lovlar va raqamli xizmatlar talabni kengaytirmoqda."
     },
     {
       "kicker": "Ishtirokchilar",
@@ -91,7 +90,7 @@ export const uz: Dict = {
           "text": "Alif Shop, Olcha.uz, ZoodMall, Texnomart: texnika va bo‘lib to‘lashga e’tibor, o‘rtacha chek $80–150"
         }
       ],
-      "subtitle": "Dastlabki taqdimotdagi tahliliy baholar; ayrim ko‘rsatkichlarni alohida tasdiqlash zarur."
+      "subtitle": "Mahalliy platformalar va xalqaro operatorlar o‘rtasidagi raqobat."
     },
     {
       "kicker": "Logistika",
@@ -120,7 +119,7 @@ export const uz: Dict = {
           "text": "Quvvatlar buyurtma tannarxidagi logistika ulushini 18% dan 9–11% gacha kamaytiradi"
         }
       ],
-      "subtitle": "Dastlabki taqdimotdagi tahliliy baholar; ayrim ko‘rsatkichlarni alohida tasdiqlash zarur."
+      "subtitle": "Bojxona omborlari va hududiy yetkazish tarmog‘i."
     },
     {
       "kicker": "Fintex",
@@ -147,7 +146,7 @@ export const uz: Dict = {
           "text": "15% (2020-yil) dan 55%+ (2025–2026-yil) gacha o‘sdi, sotib olinmaslik 18% ga kamaydi"
         }
       ],
-      "subtitle": "Dastlabki taqdimotdagi tahliliy baholar; ayrim ko‘rsatkichlarni alohida tasdiqlash zarur."
+      "subtitle": "Bo‘lib to‘lash va raqamli to‘lovlar xarid jarayonini o‘zgartirmoqda."
     },
     {
       "kicker": "Tartibga solish",
@@ -156,7 +155,7 @@ export const uz: Dict = {
       "cards": [
         {
           "value": "4%",
-          "title": "Aylanmadan soliq",
+          "title": "Aylanmadan olinadigan soliq",
           "text": "Elektron tijorat subyektlari uchun"
         },
         {
@@ -196,7 +195,7 @@ export const uz: Dict = {
           "text": "Abu Saxiy, O‘rikzor, Malika bozorlaridan nuqtalar marketpleyslarga chiqdi, tushum +30–60%"
         }
       ],
-      "subtitle": "Dastlabki taqdimotdagi tahliliy baholar; ayrim ko‘rsatkichlarni alohida tasdiqlash zarur."
+      "subtitle": "An’anaviy savdodan ko‘p kanalli savdoga o‘tish."
     },
     {
       "kicker": "Markaziy Osiyo",
@@ -283,7 +282,7 @@ export const uz: Dict = {
           ]
         }
       ],
-      "subtitle": "Dastlabki taqdimotdagi tahliliy baholar; ayrim ko‘rsatkichlarni alohida tasdiqlash zarur."
+      "subtitle": "Bozorning kuchli va zaif tomonlari, imkoniyatlari va xatarlari."
     },
     {
       "kicker": "Imkoniyatlar",
@@ -320,7 +319,7 @@ export const uz: Dict = {
           "text": "Xitoy, Markaziy Osiyo va Mustaqil Davlatlar Hamdo‘stligi o‘rtasida"
         }
       ],
-      "subtitle": "Dastlabki taqdimotdagi tahliliy baholar; ayrim ko‘rsatkichlarni alohida tasdiqlash zarur."
+      "subtitle": "To‘qimachilik, quruq mevalar va korxonalararo savdo."
     },
     {
       "kicker": "Prognoz",
@@ -391,18 +390,16 @@ export const uz: Dict = {
           "text": "IT Park imtiyozlari (0% korporativ soliqlar, 7,5% jismoniy shaxslarning daromad solig‘i) bilan platformalarni Markaziy Osiyo auditoriyasiga kengaytirish va 2030-yilga $2,5+ milliard bozorga hissa"
         }
       ],
-      "subtitle": "Dastlabki taqdimotdagi tahliliy baholar; ayrim ko‘rsatkichlarni alohida tasdiqlash zarur."
+      "subtitle": "Bulutli mahsulotlar, to‘lovlar va hududiy kengayish."
     },
     {
       "kicker": "Xulosa • 2026–2030",
       "title": "O‘zbekiston: o‘sishning yangi bosqichi uchun imkoniyatlar",
       "conclusion": "Markaziy Osiyo elektron tijoratining kelajagi bugun O‘zbekistonda qurilmoqda — texnologiyalar tezligini mahalliy bozorni chuqur tushunish bilan birlashtirganlar g‘olib bo‘ladi",
-      "cta": "Taqdimot boshiga",
-      "cta2": "PDF formatida eksport qilish",
       "cards": [
         {
           "value": "5 barobar",
-          "title": "5 barobar o‘sish salohiyati",
+          "title": "O‘sish salohiyati",
           "text": "Chakana savdodagi ulushning uzoq muddatda 15–22% ga yetish salohiyati; 37 milliondan ortiq aholi uchun 2030-yilga $2,5+ milliard ssenariy. Bu 2030-yil ulushining rasmiy prognozi emas."
         },
         {
@@ -416,6 +413,13 @@ export const uz: Dict = {
           "text": "Yaqin 2–3 yil mintaqaviy buyurtmalarni tayyorlash va yetkazish, korxonalararo platformalar va transchegaraviy eksportda yangi yetakchilarni belgilaydi"
         }
       ]
+    },
+    {
+      "kicker": "Tayyorladi:",
+      "title": "Azizbek Yuliboev",
+      "cta": "Boshiga",
+      "cta2": "PDF yuklab olish",
+      "cards": []
     }
   ]
 };

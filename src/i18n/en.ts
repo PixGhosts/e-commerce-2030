@@ -13,8 +13,7 @@ export const en: Dict = {
     {
       "kicker": "E-commerce • 2020–2030",
       "title": "Uzbekistan E-commerce",
-      "subtitle": "2020–2030: from a local market to an economic driver • 22.7-fold growth in 5 years • $2.5B+ potential by 2030 • Technology from Coupang, Naver and Kakao",
-      "cta": "Start presentation",
+      "subtitle": "2020–2030: from a local market to an economic driver • 22.7x growth in 5 years • $2.5B+ potential by 2030 • Technology from Coupang, Naver and Kakao",
       "cards": []
     },
     {
@@ -23,7 +22,7 @@ export const en: Dict = {
       "chartTitle": "E-commerce turnover: UZS 1.0 trillion in 2020 → UZS 22.7 trillion in 2025 (approximately $1.8B)",
       "cards": [
         {
-          "value": "22.7×",
+          "value": "22.7x",
           "title": "Growth in 5 years",
           "text": "From 1.0 to UZS 22.7 trillion"
         },
@@ -69,7 +68,7 @@ export const en: Dict = {
           "text": "Self-employed and small and medium-sized business registration in 5 minutes via my.gov.uz, >90% of public services online"
         }
       ],
-      "subtitle": "Analytical estimates from the original presentation; some figures require independent confirmation."
+      "subtitle": "Demographics, payments and digital services expand demand."
     },
     {
       "kicker": "Players",
@@ -88,10 +87,10 @@ export const en: Dict = {
         {
           "value": "$80–150",
           "title": "Niche players",
-          "text": "Alif Shop, Olcha.uz, ZoodMall, Texnomart: focus on electronics and buy now, pay later, average order $80–150"
+          "text": "Alif Shop, Olcha.uz, ZoodMall, Texnomart: focus on electronics and BNPL installments, average order $80–150"
         }
       ],
-      "subtitle": "Analytical estimates from the original presentation; some figures require independent confirmation."
+      "subtitle": "Competition between local platforms and international operators."
     },
     {
       "kicker": "Logistics",
@@ -120,7 +119,7 @@ export const en: Dict = {
           "text": "Capacity cuts logistics' share of order cost from 18% to 9–11%"
         }
       ],
-      "subtitle": "Analytical estimates from the original presentation; some figures require independent confirmation."
+      "subtitle": "Bonded warehouses and regional delivery networks."
     },
     {
       "kicker": "Fintech",
@@ -133,7 +132,7 @@ export const en: Dict = {
         },
         {
           "value": "2.3×",
-          "title": "buy now, pay later impact",
+          "title": "BNPL installments impact",
           "text": "Average card order ~280,000 UZS, installment order ~650,000+ UZS"
         },
         {
@@ -147,7 +146,7 @@ export const en: Dict = {
           "text": "Up from 15% (2020) to 55%+ (2025–2026), cutting non-pickups by 18%"
         }
       ],
-      "subtitle": "Analytical estimates from the original presentation; some figures require independent confirmation."
+      "subtitle": "BNPL installments and digital payments reshape purchasing."
     },
     {
       "kicker": "Regulation",
@@ -196,7 +195,7 @@ export const en: Dict = {
           "text": "Outlets from Abu-Sakhiy, Urikzor and Malika markets joined marketplaces, revenue +30–60%"
         }
       ],
-      "subtitle": "Analytical estimates from the original presentation; some figures require independent confirmation."
+      "subtitle": "From traditional retail to omnichannel sales."
     },
     {
       "kicker": "Central Asia",
@@ -283,7 +282,7 @@ export const en: Dict = {
           ]
         }
       ],
-      "subtitle": "Analytical estimates from the original presentation; some figures require independent confirmation."
+      "subtitle": "Market strengths, weaknesses, opportunities and threats."
     },
     {
       "kicker": "Opportunities",
@@ -320,7 +319,7 @@ export const en: Dict = {
           "text": "Between China, Central Asia and the Commonwealth of Independent States"
         }
       ],
-      "subtitle": "Analytical estimates from the original presentation; some figures require independent confirmation."
+      "subtitle": "Textile and dried-fruit exports, regional logistics and business-to-business trade."
     },
     {
       "kicker": "Forecast",
@@ -383,7 +382,7 @@ export const en: Dict = {
         {
           "value": "35–45%",
           "title": "Payment and regulatory integrations",
-          "text": "Built-in buy now, pay later (average order +35–45%) + automation of Asl Belgisi, Soliq fiscalization and 2026 taxes (4% turnover / 15% profit)"
+          "text": "Built-in BNPL installments (average order +35–45%) + automation of Asl Belgisi, Soliq fiscalization and 2026 taxes (4% turnover / 15% profit)"
         },
         {
           "value": "80+ million",
@@ -391,18 +390,16 @@ export const en: Dict = {
           "text": "IT Park benefits (0% corporate taxes, 7.5% personal income tax) to scale platforms across Central Asia and help reach a $2.5B+ market by 2030"
         }
       ],
-      "subtitle": "Analytical estimates from the original presentation; some figures require independent confirmation."
+      "subtitle": "Cloud products, payment integrations and regional expansion."
     },
     {
       "kicker": "Conclusion • 2026–2030",
       "title": "Uzbekistan: opportunities for the next stage of growth",
       "conclusion": "The future of Central Asian e-commerce is being built in Uzbekistan today — the winners will be those who combine the speed of technology with a deep understanding of the local market",
-      "cta": "Back to start",
-      "cta2": "Export PDF",
       "cards": [
         {
-          "value": "5×",
-          "title": "Fivefold growth potential",
+          "value": "5x",
+          "title": "Growth potential",
           "text": "Long-term potential for a 15–22% retail share; a $2.5B+ scenario by 2030 for a population of over 37 million. This is not an official 2030 retail-share forecast."
         },
         {
@@ -416,6 +413,13 @@ export const en: Dict = {
           "text": "The next 2–3 years will define the new leaders in regional fulfillment, business-to-business platforms and cross-border exports"
         }
       ]
+    },
+    {
+      "kicker": "Prepared by:",
+      "title": "Azizbek Yuliboev",
+      "cta": "Back to start",
+      "cta2": "Download PDF",
+      "cards": []
     }
   ]
 };
