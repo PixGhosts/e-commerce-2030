@@ -1,11 +1,11 @@
 import { animate, motion, useMotionValue, useReducedMotion, type Variants } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 
-export const listV: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } };
-export const itemV: Variants = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 140, damping: 20 } } };
+export const listV: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } };
+export const itemV: Variants = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 120, damping: 18 } } };
 
 export function Glass({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <motion.div variants={itemV} whileHover={{ y: -3 }} className={`glass p-5 lg:p-6 ${className}`}>{children}</motion.div>;
+  return <motion.div variants={itemV} whileHover={{ y: -6, scale: 1.015 }} className={`glass p-5 lg:p-6 ${className}`}>{children}</motion.div>;
 }
 
 export function CountUp({ value, staticValue = false }: { value: string; staticValue?: boolean }) {

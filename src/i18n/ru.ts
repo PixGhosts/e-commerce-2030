@@ -334,7 +334,7 @@ export const ru: Dict = {
         {
           "value": "9–11%",
           "title": "Доля в рознице к 2027 году",
-          "text": "Прогноз KPMG, опубликованный U.S. Trade.gov"
+          "text": "Прогноз KPMG Central Asia (2025–2027)"
         },
         {
           "value": "$300 миллионов",
