@@ -34,3 +34,5 @@ use the editor.
 - Use the shared Button for presentation controls and semantic CSS tokens for theme roles so controls and colors stay consistent.
 
 - Fit overfull desktop slide content within its available viewport using a shared measured wrapper; keep mobile content natural-sized and scrollable for readability.
+
+- Use shared deck-card styling and equal grid tracks for slide cards; keep chart panels and their stat grids stretched together so every translation has consistent geometry.

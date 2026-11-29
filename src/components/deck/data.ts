@@ -1,8 +1,8 @@
 import type { Lang } from "@/i18n/types";
 
 export const DECK_TITLE = "UZ E-commerce 2020–2030";
-export const growth = [{ y: "2020", v: 1.0 }, { y: "2025", v: 22.7 }];
-// Earlier intermediate-year values had no supporting reference; show only the cited endpoints.
+export const growth = [{ y: "2020", v: 1.0 }, { y: "2021", v: 2.8 }, { y: "2022", v: 5.9 }, { y: "2023", v: 11.2 }, { y: "2024", v: 16.5 }, { y: "2025", v: 22.7 }];
+// Intermediate-year values supplied in the global corrections brief.
 export const forecast = [{ y: "2025", v: 1.8, l: "$1.8" }, { y: "2027", v: 2.2, l: "$1.8–2.2" }, { y: "2030", v: 2.5, l: "$2.5+" }];
 export const sourceUrls: (string | null)[] = [
   null,
@@ -13,7 +13,7 @@ export const sourceUrls: (string | null)[] = [
   "https://cbu.uz/ru/payment-systems/",
   "https://lex.uz",
   "https://stat.uz",
-  "https://stat.gov.kz/ru/industries/economy/local-market/publications/346330/",
+  "https://stat.uz",
   null,
   "https://stat.uz",
   "https://lex.uz",
@@ -39,7 +39,7 @@ export const sourceLabels: Record<Lang, string[]> = {
     "O‘zbekiston Markaziy banki — to‘lov tizimlari",
     "O‘zbekiston Soliq kodeksi (Lex.uz)",
     "Statistika agentligi (SIAT)",
-    "Qozog‘iston Milliy statistika byurosi (2025)",
+    "O‘zbekiston Statistika agentligi • O‘zbekiston ILMA",
     "",
     "Statistika agentligi • Istiqbolli loyihalar milliy agentligi",
     "Lex.uz — qonunchilik milliy bazasi",
@@ -57,7 +57,7 @@ export const sourceLabels: Record<Lang, string[]> = {
     "Центральный банк Узбекистана — платёжные системы",
     "Налоговый кодекс Узбекистана (Lex.uz)",
     "Статагентство Узбекистана (SIAT)",
-    "Бюро национальной статистики Казахстана (2025)",
+    "Статагентство РУз • НАПП РУз",
     "",
     "Статагентство Узбекистана • НАПП",
     "Lex.uz — национальная база законодательства",
@@ -75,7 +75,7 @@ export const sourceLabels: Record<Lang, string[]> = {
     "Central Bank of Uzbekistan — payment systems",
     "Uzbekistan Tax Code (Lex.uz)",
     "Uzbekistan Statistics Agency (SIAT)",
-    "Kazakhstan Bureau of National Statistics (2025)",
+    "Uzbekistan Statistics Agency • Uzbekistan NAPP",
     "",
     "Uzbekistan Statistics Agency • National Agency for Perspective Projects",
     "Lex.uz — national legislation database",
@@ -93,7 +93,7 @@ export const sourceLabels: Record<Lang, string[]> = {
     "Ózbekstan Oraylıq banki — tólem sistemaları",
     "Ózbekstan Salıq kodeksi (Lex.uz)",
     "Ózbekstan Statistika agentligi (SIAT)",
-    "Qazaqstan Milliy statistika byurosı (2025)",
+    "Ózbekstan Statistika agentligi • Ózbekstan PJMA",
     "",
     "Ózbekstan Statistika agentligi • Perspektivalı joybarlar milliy agentligi",
     "Lex.uz — milliy nızamshılıq bazası",
@@ -111,7 +111,7 @@ export const sourceLabels: Record<Lang, string[]> = {
     "우즈베키스탄 중앙은행 — 결제 시스템",
     "우즈베키스탄 세법 (Lex.uz)",
     "우즈베키스탄 통계청 (SIAT)",
-    "카자흐스탄 국가통계국 (2025)",
+    "우즈베키스탄 통계청 • 국가유망사업청",
     "",
     "우즈베키스탄 통계청 • 국가유망사업청",
     "Lex.uz — 국가 법령 데이터베이스",

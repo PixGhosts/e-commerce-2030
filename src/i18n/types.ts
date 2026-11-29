@@ -1,10 +1,10 @@
 export type Lang = "uz" | "ru" | "en" | "kaa" | "ko";
-export const LANGS: { code: Lang; label: string }[] = [
-  { code: "uz", label: "UZ" },
-  { code: "ru", label: "RU" },
-  { code: "en", label: "EN" },
-  { code: "kaa", label: "KAA" },
-  { code: "ko", label: "KO" },
+export const LANGS: { code: Lang; label: string; name: string }[] = [
+  { code: "uz", label: "UZ", name: "O‘zbek" },
+  { code: "ru", label: "RU", name: "Русский" },
+  { code: "en", label: "EN", name: "English" },
+  { code: "kaa", label: "KAA", name: "Qaraqalpaq" },
+  { code: "ko", label: "KO", name: "한국어" },
 ];
 export type Card = {
   value?: string;

@@ -5,7 +5,7 @@ export const listV: Variants = { hidden: {}, show: { transition: { staggerChildr
 export const itemV: Variants = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 120, damping: 18 } } };
 
 export function Glass({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <motion.div variants={itemV} whileHover={{ y: -6, scale: 1.015 }} className={`glass p-5 lg:p-6 ${className}`}>{children}</motion.div>;
+  return <motion.div variants={itemV} whileHover={{ y: -3 }} className={`glass deck-card h-full w-full flex flex-col p-6 md:p-8 ${className}`}>{children}</motion.div>;
 }
 
 export function CountUp({ value, staticValue = false }: { value: string; staticValue?: boolean }) {

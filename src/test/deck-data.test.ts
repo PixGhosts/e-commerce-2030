@@ -3,6 +3,15 @@ import { LANGS, translations } from "@/i18n/translations";
 import { AUTHOR, corporateSources, growth, sourceUrls } from "@/components/deck/data";
 
 describe("Presentation requirements", () => {
+  it("uses all six user-supplied annual growth values", () => {
+    expect(growth).toEqual([
+      { y: "2020", v: 1.0 }, { y: "2021", v: 2.8 }, { y: "2022", v: 5.9 },
+      { y: "2023", v: 11.2 }, { y: "2024", v: 16.5 }, { y: "2025", v: 22.7 },
+    ]);
+  });
+  it("uses the local official source for the Central Asia comparison", () => {
+    expect(sourceUrls[8]).toBe("https://stat.uz");
+  });
   it("contains sixteen slides in every supported language", () => {
     for (const { code } of LANGS) expect(translations[code].slides).toHaveLength(16);
   });

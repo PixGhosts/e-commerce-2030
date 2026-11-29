@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { DECK_TITLE, sourceLabels, sourceUrls, sourcePrefixes, corporateSources } from "./data";
 import { FittedContent } from "./FittedContent";
 import { SlideView } from "./SlideView";
+import { Flag } from "./Flags";
 
 function Source({ i, lang }: { i: number; lang: keyof typeof sourceLabels }) {
   const href = sourceUrls[i];
@@ -16,20 +17,12 @@ function Source({ i, lang }: { i: number; lang: keyof typeof sourceLabels }) {
   return <a className="source-link inline-flex w-fit max-w-full items-start gap-1.5 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" title={label} href={href} target="_blank" rel="noopener noreferrer"><ExternalLink className="mt-0.5 size-3 shrink-0" /><span className="source-label">{label}</span></a>;
 }
 
-const AURAS = [
-  { w: 520, h: 520, color: "rgba(0,153,181,0.30)", x: ["0%", "10%", "0%"], y: ["0%", "8%", "0%"], s: [1, 1.1, 1], top: "5%", left: "3%", dur: 14 },
-  { w: 480, h: 480, color: "rgba(30,181,58,0.25)", x: ["0%", "-8%", "0%"], y: ["0%", "12%", "0%"], s: [1, 1.15, 1], top: "40%", left: "55%", dur: 16 },
-  { w: 380, h: 380, color: "rgba(252,211,77,0.30)", x: ["0%", "6%", "0%"], y: ["0%", "-10%", "0%"], s: [1, 1.08, 1], top: "50%", left: "10%", dur: 13 },
-  { w: 260, h: 260, color: "rgba(206,17,38,0.10)", x: ["0%", "-12%", "0%"], y: ["0%", "6%", "0%"], s: [1, 1.12, 1], top: "8%", left: "65%", dur: 15 },
+const ORBS = [
+  { className: "size-[460px] top-[10%] left-[15%] bg-[#0099B5]/35", x: [-220, 220], y: [-120, 160] },
+  { className: "size-[420px] top-[45%] left-[55%] bg-[#1EB53A]/30", x: [220, -220], y: [140, -140] },
+  { className: "size-[360px] top-[55%] left-[20%] bg-amber-300/35", x: [-160, 220], y: [180, -200] },
 ];
-
-const PARTICLES = Array.from({ length: 12 }, (_, i) => ({
-  left: `${(i * 8.3 + 4) % 100}%`,
-  color: i % 2 === 0 ? "#0099B5" : "#1EB53A",
-  dur: 12 + (i % 5) * 2,
-  delay: (i % 4) * 1.5,
-  size: 3 + (i % 3),
-}));
+const PARTICLES = Array.from({ length: 18 }, (_, i) => ({ left: (i * 37 + 7) % 100, dur: 6 + (i * 7) % 6, delay: (i * 0.53) % 6, green: i % 2 === 1 }));
 
 export function Deck() {
   const search = useSearch({ from: "/" });
@@ -58,7 +51,7 @@ export function Deck() {
     return () => window.removeEventListener("keydown", onKey);
   }, [idx, go]);
 
-  useEffect(() => { document.documentElement.lang = lang; document.title = DECK_TITLE; }, [lang, idx]);
+  useEffect(() => { document.documentElement.lang = lang; document.title = `${idx + 1}/${total} — ${t.slides[idx]?.title ?? DECK_TITLE}`; }, [lang, idx, total, t]);
   useEffect(() => {
     if (!search.print) return;
     let cancelled = false;
@@ -89,25 +82,25 @@ export function Deck() {
           <div className="ambient-wash absolute inset-0" />
           <motion.div
             className="girih-field absolute"
-            animate={reduced ? undefined : { x: [0, -40, 0], y: [0, -30, 0] }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+            animate={reduced ? {} : { x: [0, -80], y: [0, -80] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
           />
-          {AURAS.map((a, i) => (
+          {ORBS.map((o, i) => (
             <motion.div
               key={i}
-              className="absolute rounded-full blur-3xl"
-              style={{ width: a.w, height: a.h, background: a.color, top: a.top, left: a.left }}
-              animate={reduced ? undefined : { x: a.x, y: a.y, scale: a.s }}
-              transition={{ duration: a.dur, repeat: Infinity, ease: "easeInOut" }}
+              className={`absolute rounded-full blur-3xl ${o.className}`}
+              animate={reduced ? {} : { x: o.x, y: o.y }}
+              transition={{ duration: 9, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
             />
           ))}
-          {PARTICLES.map((p, i) => (
+          {!reduced && PARTICLES.map((p, i) => (
             <motion.span
-              key={i}
-              className="absolute rounded-full"
-              style={{ left: p.left, bottom: "-4%", width: p.size, height: p.size, background: p.color, boxShadow: `0 0 8px ${p.color}` }}
-              animate={reduced ? undefined : { y: ["0%", "-800%"], opacity: [0, 1, 0] }}
-              transition={{ duration: p.dur, repeat: Infinity, ease: "easeOut", delay: p.delay }}
+              key={`p${i}`}
+              className={`absolute bottom-0 size-1.5 rounded-full ${p.green ? "bg-[#1EB53A]/50" : "bg-[#0099B5]/50"}`}
+              style={{ left: `${p.left}%` }}
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: "-105vh", opacity: [0, 1, 1, 0] }}
+              transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: "linear" }}
             />
           ))}
         </div>
@@ -118,7 +111,7 @@ export function Deck() {
         <header className="screen-only fixed inset-x-0 top-3 z-30 flex flex-wrap items-center justify-between gap-2 px-4 py-3 lg:px-8">
           <Button variant="ghost" onClick={() => go(0)} className="h-auto cursor-pointer p-0 text-xs text-foreground transition-opacity hover:bg-transparent hover:opacity-80 sm:text-sm"><span className="text-primary">UZ</span> E-commerce 2030</Button>
           <div className="glass ml-auto flex items-center gap-1 p-1 shadow-none">
-            {LANGS.map((l) => <Button key={l.code} variant={lang === l.code ? "default" : "ghost"} size="sm" aria-pressed={lang === l.code} onClick={() => { void navigate({ to: "/", search: (prev) => ({ ...prev, lang: l.code }), replace: true }); }}>{l.label}</Button>)}
+            {LANGS.map((l) => <Button key={l.code} variant="ghost" size="sm" aria-pressed={lang === l.code} aria-label={l.name} title={l.name} className="px-1.5" onClick={() => { void navigate({ to: "/", search: (prev) => ({ ...prev, lang: l.code }), replace: true }); }}><Flag code={l.code} className={`h-4 w-6 rounded-[4px] transition-transform ${lang === l.code ? "scale-110 ring-2 ring-[#0099B5]" : ""}`} /></Button>)}
             <span className="mx-1 h-5 w-px bg-border" />
             <Button variant="ghost" size="sm" onClick={fs} aria-label={t.ui.fullscreen} title={t.ui.fullscreen}><Maximize className="size-4" /></Button>
           </div>
@@ -134,38 +127,40 @@ export function Deck() {
           }}>
           <AnimatePresence mode="wait" custom={dir}>
             <motion.section key={`${idx}-${lang}`} custom={dir}
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.96, filter: "blur(6px)" }}
-              animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -20, scale: 0.98, filter: "blur(4px)" }}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -20, scale: 0.98 }}
               transition={{ duration: reduced ? 0.2 : 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 overflow-y-auto lg:overflow-hidden">
-              <div className="deck-content mx-auto flex min-h-[100dvh] max-w-7xl flex-col px-5 lg:px-12">
+              <div className="deck-content mx-auto flex min-h-[100dvh] w-[92vw] max-w-7xl flex-col">
                 <FittedContent><SlideView s={slide} i={idx} ui={t.ui} onHome={() => go(0)} onPdf={pdf} /></FittedContent>
               </div>
             </motion.section>
           </AnimatePresence>
         </main>
 
-        <div className="screen-only source-fixed"><Source i={idx} lang={lang} /></div>
+        {sourceUrls[idx] && <div className="screen-only source-fixed"><Source i={idx} lang={lang} /></div>}
 
         {/* Floating page selector panel */}
-        <nav className="screen-only fixed bottom-4 left-1/2 z-40 flex w-[95vw] max-w-4xl -translate-x-1/2 items-center justify-between gap-2 rounded-2xl border border-[#0099B5]/25 bg-white/90 px-3 py-2 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,153,181,0.18)]" aria-label={`${idx + 1} / ${total}`}>
+        <nav className="screen-only deck-navigation fixed bottom-4 left-1/2 z-40 flex w-fit -translate-x-1/2 items-center gap-1 rounded-2xl px-2.5 py-1.5" aria-label={`${idx + 1} / ${total}`}>
           <Button variant="outline" size="sm" disabled={idx === 0} aria-label={t.ui.prev} onClick={() => go(idx - 1)} className="shrink-0">
             <motion.span whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.85 }}><ChevronLeft className="size-4" /></motion.span>
           </Button>
 
-          <div className="hidden flex-1 flex-wrap items-center justify-center gap-1 sm:flex">
+          <div className="hidden items-center gap-0.5 md:flex">
             {Array.from({ length: total }, (_, i) => (
               <div key={i} className="relative" onMouseEnter={() => setHoveredPage(i)} onMouseLeave={() => setHoveredPage(null)}>
-                <button
+                <Button variant="ghost"
+                  aria-label={`${pad(i + 1)} — ${t.slides[i]?.title ?? ""}`}
+                  aria-current={idx === i ? "page" : undefined}
                   onClick={() => go(i)}
-                  className={`page-selector-btn relative flex size-8 items-center justify-center rounded-lg text-xs font-semibold tabular-nums ${idx === i ? "text-white" : "text-foreground"}`}
+                  className={`page-selector-btn relative flex size-7 p-0 items-center justify-center rounded-lg text-xs font-semibold tabular-nums ${idx === i ? "text-primary-foreground" : "text-foreground"}`}
                 >
                   {idx === i && (
-                    <motion.div layoutId="activeSlideBox" className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#0099B5] to-[#1EB53A] shadow-md" transition={{ type: "spring", stiffness: 300, damping: 30 }} />
+                    <motion.div layoutId="activeSlideBox" className="absolute inset-0 rounded-lg accent-fill shadow-md" transition={{ type: "spring", stiffness: 300, damping: 30 }} />
                   )}
                   <span className="relative">{pad(i + 1)}</span>
-                </button>
+                </Button>
                 <AnimatePresence>
                   {hoveredPage === i && (
                     <motion.div
@@ -175,7 +170,7 @@ export function Deck() {
                       transition={{ duration: 0.18 }}
                       className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-popover px-3 py-1.5 text-xs font-medium text-popover-foreground shadow-lg border border-border"
                     >
-                      <span className="font-bold text-primary">{pad(i + 1)}</span> — {t.slides[i].title}
+                      <span className="font-bold text-primary">{pad(i + 1)}</span> — {t.slides[i]?.title}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -184,7 +179,7 @@ export function Deck() {
           </div>
 
           {/* Mobile select */}
-          <div className="flex flex-1 sm:hidden">
+          <div className="flex min-w-0 md:hidden">
             <select
               value={idx}
               onChange={(e) => go(Number(e.target.value))}
@@ -194,7 +189,7 @@ export function Deck() {
             </select>
           </div>
 
-          <Button size="sm" disabled={idx === total - 1} aria-label={t.ui.next} onClick={() => go(idx + 1)} className="shrink-0 bg-gradient-to-r from-[#0099B5] to-[#1EB53A] text-white hover:opacity-90">
+          <Button size="sm" disabled={idx === total - 1} aria-label={t.ui.next} onClick={() => go(idx + 1)} className="shrink-0 accent-fill text-primary-foreground hover:opacity-90">
             <motion.span whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.85 }}><ChevronRight className="size-4" /></motion.span>
           </Button>
         </nav>
