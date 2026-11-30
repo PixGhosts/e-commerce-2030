@@ -70,7 +70,7 @@ function Chain({ steps }: { steps: string[] }) {
       {steps.map((st, i) => (
         <div key={i} className="contents">
           <div className="chain-block flex h-16 min-w-0 flex-1 items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 text-center text-sm font-semibold shadow-sm md:text-base">{st}</div>
-          {i < steps.length - 1 && <span aria-hidden="true" className="chain-connector mx-auto my-2 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#0099B5]/10 text-[#0099B5] sm:mx-2 sm:my-0"><ArrowRight className="size-4 rotate-90 sm:rotate-0" /></span>}
+          {i < steps.length - 1 && <span aria-hidden="true" className="chain-connector mx-auto my-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full sm:mx-1.5 sm:my-0"><ArrowRight className="size-4 rotate-90 sm:rotate-0" /></span>}
         </div>
       ))}
     </motion.div>

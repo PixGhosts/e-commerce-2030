@@ -37,7 +37,7 @@ describe("Presentation requirements", () => {
     expect(corporateSources.map((s) => s.url)).toEqual(["https://aboutcoupang.com", "https://navercorp.com", "https://kakaocorp.com"]);
   });
   it("uses the supplied author and contact destinations", () => {
-    expect(AUTHOR).toEqual({ name: "Azizbek Yuliboev", phone: "+998 94 613 98 19", phoneUrl: "tel:+998946139819", email: "onemorebanda@mail.ru", emailUrl: "mailto:onemorebanda@mail.ru" });
+    expect(AUTHOR).toEqual({ name: "Azizbek Yuliboev", phone: "+998 94 613 98 19", phoneUrl: "tel:+998946139819", email: "aziz.yuliboev.1999@mail.ru", emailUrl: "mailto:aziz.yuliboev.1999@mail.ru" });
     for (const { code } of LANGS) expect(translations[code].slides[15]?.title).toBe("Azizbek Yuliboev");
   });
 });

@@ -27,7 +27,7 @@ export const corporateSources = [
   { label: "Naver", url: "https://navercorp.com" },
   { label: "Kakao", url: "https://kakaocorp.com" },
 ];
-export const AUTHOR = { name: "Azizbek Yuliboev", phone: "+998 94 613 98 19", phoneUrl: "tel:+998946139819", email: "onemorebanda@mail.ru", emailUrl: "mailto:onemorebanda@mail.ru" };
+export const AUTHOR = { name: "Azizbek Yuliboev", phone: "+998 94 613 98 19", phoneUrl: "tel:+998946139819", email: "aziz.yuliboev.1999@mail.ru", emailUrl: "mailto:aziz.yuliboev.1999@mail.ru" };
 export const sourcePrefixes: Record<Lang, string> = { uz: "Manba:", ru: "Источник:", en: "Source:", kaa: "Derek:", ko: "출처:" };
 export const sourceLabels: Record<Lang, string[]> = {
   "uz": [

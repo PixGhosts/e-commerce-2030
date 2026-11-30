@@ -8,6 +8,7 @@ import { DECK_TITLE, sourceLabels, sourceUrls, sourcePrefixes, corporateSources 
 import { FittedContent } from "./FittedContent";
 import { SlideView } from "./SlideView";
 import { Flag } from "./Flags";
+import { Medallion } from "./Medallion";
 
 function Source({ i, lang }: { i: number; lang: keyof typeof sourceLabels }) {
   const href = sourceUrls[i];
@@ -16,13 +17,6 @@ function Source({ i, lang }: { i: number; lang: keyof typeof sourceLabels }) {
   const label = `${sourcePrefixes[lang]} ${sourceLabels[lang][i] ?? ""}`;
   return <a className="source-link inline-flex w-fit max-w-full items-start gap-1.5 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" title={label} href={href} target="_blank" rel="noopener noreferrer"><ExternalLink className="mt-0.5 size-3 shrink-0" /><span className="source-label">{label}</span></a>;
 }
-
-const ORBS = [
-  { className: "size-[460px] top-[10%] left-[15%] bg-[#0099B5]/35", x: [-220, 220], y: [-120, 160] },
-  { className: "size-[420px] top-[45%] left-[55%] bg-[#1EB53A]/30", x: [220, -220], y: [140, -140] },
-  { className: "size-[360px] top-[55%] left-[20%] bg-amber-300/35", x: [-160, 220], y: [180, -200] },
-];
-const PARTICLES = Array.from({ length: 18 }, (_, i) => ({ left: (i * 37 + 7) % 100, dur: 6 + (i * 7) % 6, delay: (i * 0.53) % 6, green: i % 2 === 1 }));
 
 export function Deck() {
   const search = useSearch({ from: "/" });
@@ -79,30 +73,7 @@ export function Deck() {
       <div className="deck-shell relative h-[100dvh] overflow-hidden bg-background text-foreground">
         {/* Background scene */}
         <div className="screen-only pointer-events-none fixed inset-0 z-0 overflow-hidden">
-          <div className="ambient-wash absolute inset-0" />
-          <motion.div
-            className="girih-field absolute"
-            animate={reduced ? {} : { x: [0, -80], y: [0, -80] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-          />
-          {ORBS.map((o, i) => (
-            <motion.div
-              key={i}
-              className={`absolute rounded-full blur-3xl ${o.className}`}
-              animate={reduced ? {} : { x: o.x, y: o.y }}
-              transition={{ duration: 9, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
-            />
-          ))}
-          {!reduced && PARTICLES.map((p, i) => (
-            <motion.span
-              key={`p${i}`}
-              className={`absolute bottom-0 size-1.5 rounded-full ${p.green ? "bg-[#1EB53A]/50" : "bg-[#0099B5]/50"}`}
-              style={{ left: `${p.left}%` }}
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: "-105vh", opacity: [0, 1, 1, 0] }}
-              transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: "linear" }}
-            />
-          ))}
+          <Medallion />
         </div>
 
         {/* Flag ribbon */}
