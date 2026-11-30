@@ -8,7 +8,7 @@ import { DECK_TITLE, sourceLabels, sourceUrls, sourcePrefixes, corporateSources 
 import { FittedContent } from "./FittedContent";
 import { SlideView } from "./SlideView";
 import { Flag } from "./Flags";
-import { Medallion } from "./Medallion";
+import { AnimatedBackground } from "./AnimatedBackground";
 
 function Source({ i, lang }: { i: number; lang: keyof typeof sourceLabels }) {
   const href = sourceUrls[i];
@@ -73,7 +73,7 @@ export function Deck() {
       <div className="deck-shell relative h-[100dvh] overflow-hidden bg-background text-foreground">
         {/* Background scene */}
         <div className="screen-only pointer-events-none fixed inset-0 z-0 overflow-hidden">
-          <Medallion />
+          <AnimatedBackground />
         </div>
 
         {/* Flag ribbon */}

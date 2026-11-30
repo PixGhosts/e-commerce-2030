@@ -76,7 +76,10 @@
 
 :root {
   --radius: 0.5rem;
-  --medallion-outline: #94a3b8;
+  --background-azure: #0099B5;
+  --background-emerald: #1EB53A;
+  --background-scarlet: #CE1126;
+  --background-gold: #FCD34D;
   --background: oklch(0.984 0.003 247.858);
   --foreground: oklch(0.208 0.042 265.755);
   --card: oklch(1 0 0 / 0.9);
@@ -116,10 +119,10 @@
   --flag-line: linear-gradient(to bottom, #0099B5 0% 38%, #CE1126 38% 42%, #FFFFFF 42% 58%, #CE1126 58% 62%, #1EB53A 62% 100%);
   --shadow-glow: 0 10px 28px -10px oklch(0.6 0.118 184.704 / 0.35);
   --shadow-card: 0 12px 32px -16px oklch(0.554 0.046 257.417 / 0.22);
-  --aura-sky: color-mix(in srgb, var(--primary) 28%, transparent);
-  --aura-green: color-mix(in srgb, var(--secondary) 22%, transparent);
-  --aura-gold: oklch(0.879 0.169 91.605 / 0.25);
-  --aura-red: color-mix(in srgb, var(--accent) 10%, transparent);
+  --aura-sky: color-mix(in srgb, var(--background-azure) 30%, transparent);
+  --aura-green: color-mix(in srgb, var(--background-emerald) 25%, transparent);
+  --aura-gold: color-mix(in srgb, var(--background-gold) 30%, transparent);
+  --aura-red: color-mix(in srgb, var(--background-scarlet) 12%, transparent);
   --panel-background: color-mix(in srgb, var(--popover) 85%, transparent);
   --card-radius: 20px;
   --shadow-dock: 0 16px 38px -12px oklch(0.208 0.042 265.755 / 0.18);
@@ -235,7 +238,9 @@
 
 .slide-content h3 { font-family: var(--font-sans); }
 .flag-ribbon { height: 8px; background: var(--flag-line); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
-.background-medallion { width: min(86vw, 86vh, 1000px); height: auto; flex-shrink: 0; }
+.girih-field { inset: 0 auto auto 0; width: calc(100% + 80px); height: calc(100% + 80px); }
+.particle-sky { background: color-mix(in srgb, var(--background-azure) 50%, transparent); box-shadow: 0 0 8px var(--aura-sky); }
+.particle-green { background: color-mix(in srgb, var(--background-emerald) 50%, transparent); box-shadow: 0 0 8px var(--aura-green); }
 .national-cover { position: relative; padding: 32px 20px; text-align: center; }
 .national-cover::before, .national-cover::after { content: ""; position: absolute; inset-inline: 0; height: 16px; background: var(--primary); mask-image: url("./assets/girih.svg"); mask-size: 64px 64px; opacity: 0.2; }
 .national-cover::before { top: 0; } .national-cover::after { bottom: 0; }
