@@ -1,9 +1,8 @@
-export type Lang = "uz" | "ru" | "en" | "kaa" | "ko";
+export type Lang = "uz" | "ru" | "en" | "ko";
 export const LANGS: { code: Lang; label: string; name: string }[] = [
   { code: "uz", label: "UZ", name: "O‘zbek" },
   { code: "ru", label: "RU", name: "Русский" },
   { code: "en", label: "EN", name: "English" },
-  { code: "kaa", label: "KAA", name: "Qaraqalpaq" },
   { code: "ko", label: "KO", name: "한국어" },
 ];
 export type Card = {

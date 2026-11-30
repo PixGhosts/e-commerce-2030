@@ -15,12 +15,12 @@ describe("Presentation requirements", () => {
   it("contains sixteen slides in every supported language", () => {
     for (const { code } of LANGS) expect(translations[code].slides).toHaveLength(16);
   });
-  it("keeps the five language codes in the requested order", () => {
-    expect(LANGS.map((l) => l.code)).toEqual(["uz", "ru", "en", "kaa", "ko"]);
+  it("keeps the four language codes in the requested order", () => {
+    expect(LANGS.map((l) => l.code)).toEqual(["uz", "ru", "en", "ko"]);
   });
   it("uses 22.7 trillion for the 2025 turnover", () => {
     expect(growth.find((v) => v.y === "2025")?.v).toBe(22.7);
-    const expected = { uz: "22,7", ru: "22,7", en: "22.7", kaa: "22,7", ko: "22조 7,000억 숨" };
+    const expected = { uz: "22,7", ru: "22,7", en: "22.7", ko: "22조 7,000억 숨" };
     for (const { code } of LANGS) expect(translations[code].slides[1]?.chartTitle).toContain(expected[code]);
   });
   it("uses the supplied turnover tax rate", () => {

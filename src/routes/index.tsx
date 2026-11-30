@@ -11,9 +11,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "UZ E-commerce 2020–2030" },
-      { name: "description", content: "Uzbekistan e-commerce 2020–2030: market, logistics, fintech, regulation and Korean tech solutions — in UZ, RU, EN, KAA, KO." },
+      { name: "description", content: "Uzbekistan e-commerce 2020–2030: market, logistics, fintech, regulation and Korean tech solutions — in UZ, RU, EN, KO." },
       { property: "og:title", content: "Uzbekistan E-commerce 2020–2030" },
-      { property: "og:description", content: "Interactive 16-slide presentation in 5 languages with market analysis, sources and PDF printing." },
+      { property: "og:description", content: "Interactive 16-slide presentation in 4 languages with market analysis, sources and PDF printing." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

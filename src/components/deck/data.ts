@@ -28,7 +28,7 @@ export const corporateSources = [
   { label: "Kakao", url: "https://kakaocorp.com" },
 ];
 export const AUTHOR = { name: "Azizbek Yuliboev", phone: "+998 94 613 98 19", phoneUrl: "tel:+998946139819", email: "aziz.yuliboev.1999@mail.ru", emailUrl: "mailto:aziz.yuliboev.1999@mail.ru" };
-export const sourcePrefixes: Record<Lang, string> = { uz: "Manba:", ru: "Источник:", en: "Source:", kaa: "Derek:", ko: "출처:" };
+export const sourcePrefixes: Record<Lang, string> = { uz: "Manba:", ru: "Источник:", en: "Source:", ko: "출처:" };
 export const sourceLabels: Record<Lang, string[]> = {
   "uz": [
     "",
@@ -82,24 +82,6 @@ export const sourceLabels: Record<Lang, string[]> = {
     "Coupang • Naver • Kakao",
     "IT Park Uzbekistan",
     "National Agency for Perspective Projects • Lex.uz",
-    ""
-  ],
-  "kaa": [
-    "",
-    "Perspektivalı joybarlar milliy agentligi — elektron sawda",
-    "Ózbekstan Statistika agentligi • Oraylıq bank",
-    "Perspektivalı joybarlar milliy agentligi — elektron sawda operatorları dizimi",
-    "Perspektivalı joybarlar milliy agentligi — elektron sawdanı tártipke salıw",
-    "Ózbekstan Oraylıq banki — tólem sistemaları",
-    "Ózbekstan Salıq kodeksi (Lex.uz)",
-    "Ózbekstan Statistika agentligi (SIAT)",
-    "Ózbekstan Statistika agentligi • Ózbekstan PJMA",
-    "",
-    "Ózbekstan Statistika agentligi • Perspektivalı joybarlar milliy agentligi",
-    "Lex.uz — milliy nızamshılıq bazası",
-    "Coupang • Naver • Kakao",
-    "IT Park Uzbekistan",
-    "Perspektivalı joybarlar milliy agentligi • Lex.uz",
     ""
   ],
   "ko": [
