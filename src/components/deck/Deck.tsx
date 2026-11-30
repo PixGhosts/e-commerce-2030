@@ -104,7 +104,7 @@ export function Deck() {
               transition={{ duration: reduced ? 0.2 : 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 overflow-y-auto lg:overflow-hidden">
               <div className="deck-content mx-auto flex min-h-[100dvh] w-[92vw] max-w-7xl flex-col">
-                <FittedContent><SlideView s={slide} i={idx} ui={t.ui} onHome={() => go(0)} onPdf={pdf} /></FittedContent>
+                <FittedContent fixedTypography={idx >= 1 && idx <= 14}><SlideView s={slide} i={idx} ui={t.ui} onHome={() => go(0)} onPdf={pdf} /></FittedContent>
               </div>
             </motion.section>
           </AnimatePresence>

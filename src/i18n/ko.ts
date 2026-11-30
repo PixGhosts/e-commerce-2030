@@ -48,12 +48,12 @@ export const ko: Dict = {
       "title": "성장 동력",
       "cards": [
         {
-          "value": "3,700만 이상",
+          "value": "3,700만+",
           "title": "인구 구조와 모바일 퍼스트",
           "text": "평균 연령 약 29세, 인터넷 보급률 88% 이상, 구매의 82% 이상이 스마트폰"
         },
         {
-          "value": "5,000만 이상",
+          "value": "5,000만+",
           "title": "결제 인프라",
           "text": "Uzcard/Humo 카드, Visa/Mastercard 연동, 비현금 결제 연 45% 이상 성장"
         },
@@ -126,7 +126,7 @@ export const ko: Dict = {
       "title": "핀테크와 결제",
       "cards": [
         {
-          "value": "1,500만 이상",
+          "value": "1,500만+",
           "title": "Payme, Click, Uzum Bank",
           "text": "사용자 수, 원클릭 결제 전환율 85% 이상"
         },
@@ -169,7 +169,7 @@ export const ko: Dict = {
           "text": "비거주자 100% 세무 등록, 해외 마켓플레이스의 부가세 납부"
         },
         {
-          "value": "연동",
+          "value": "API",
           "title": "상품 라벨링",
           "text": "플랫폼 연동를 통한 상품 라벨링 원격 관리"
         }

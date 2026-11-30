@@ -35,6 +35,7 @@ use the editor.
 - Isolate the animated SVG ornament, auras and particles in a browser-safe background component so decorative animation cannot affect slide content.
 - Use the shared Button for presentation controls and semantic CSS tokens for theme roles so controls and colors stay consistent.
 
-- Fit overfull desktop slide content within its available viewport using a shared measured wrapper; keep mobile content natural-sized and scrollable for readability.
+- Keep content slides unscaled and scroll overfull content within the shared wrapper to preserve fixed typography; retain measured fitting only for the cover and author slides, and natural mobile scrolling.
 
 - Use shared deck-card styling and equal grid tracks for slide cards; keep chart panels and their stat grids stretched together so every translation has consistent geometry.
+- Apply word-preserving wrapping and uniform value typography through shared deck-card styles so all translations and print output share the same rules without length-based sizing.

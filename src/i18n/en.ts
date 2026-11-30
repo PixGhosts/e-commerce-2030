@@ -169,7 +169,7 @@ export const en: Dict = {
           "text": "100% tax registration of non-residents, VAT paid by foreign marketplaces"
         },
         {
-          "value": "Integration",
+          "value": "API",
           "title": "Product labeling",
           "text": "Remote product-label checks through platform application programming interfaces"
         }

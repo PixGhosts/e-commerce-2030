@@ -169,7 +169,7 @@ export const uz: Dict = {
           "text": "Norezidentlarni 100% soliq hisobiga olish, xorijiy marketpleyslar qo‘shilgan qiymat solig‘i to‘laydi"
         },
         {
-          "value": "Integratsiya",
+          "value": "API",
           "title": "Tovar markirovkasi",
           "text": "Platformalarning dasturiy interfeysi orqali tovar markirovkasini masofadan tekshirish"
         }
@@ -382,7 +382,7 @@ export const uz: Dict = {
         {
           "value": "35–45%",
           "title": "To‘lov va tartibga solish integratsiyalari",
-          "text": "O‘rnatilgan bo‘lib to‘lash (o‘rtacha chek +35–45%) + Asl Belgisi, Soliq soliq hisoboti va 2026-yil soliqlarini avtomatlashtirish (aylanmadan 4% / foydadan 15%)"
+          "text": "O‘rnatilgan bo‘lib to‘lash (o‘rtacha chek +35–45%) + Asl Belgisi, Soliq hisoboti va 2026-yil soliqlarini avtomatlashtirish (aylanmadan 4% / foydadan 15%)"
         },
         {
           "value": "80+ million",

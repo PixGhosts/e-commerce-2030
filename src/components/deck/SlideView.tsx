@@ -13,7 +13,7 @@ const COUNTRY_FLAGS = ["uz", "kz", "kg", "tj"];
 function Header({ s }: { s: Slide }) {
   return (
     <motion.div variants={itemV} className="slide-heading mb-6 lg:mb-8">
-      <h2 className="text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">{s.title}</h2>
+      <h2 className="text-3xl md:text-4xl lg:text-[40px] font-extrabold text-foreground leading-tight">{s.title}</h2>
       {s.subtitle && <p className="mt-3 text-base text-muted-foreground lg:text-lg">{s.subtitle}</p>}
     </motion.div>
   );
@@ -25,7 +25,7 @@ function StatCards({ s, cols, print = false }: { s: Slide; cols: string; print?:
     <div className={`grid grid-cols-1 auto-rows-fr items-stretch gap-5 md:grid-cols-2 ${cols}`}>
       {s.cards.map((c, i) => (
         <Glass key={i} className="stat-card justify-start!">
-          {c.value && <div className={`stat-value text-gradient font-extrabold ${compact ? "stat-compact text-2xl lg:text-[28px] whitespace-nowrap" : "text-3xl md:text-4xl lg:text-5xl"}`}><CountUp value={c.value} staticValue={print} /></div>}
+          {c.value && <div className="stat-value text-gradient text-2xl xl:text-[28px] font-extrabold leading-tight break-keep"><CountUp value={c.value} staticValue={print} /></div>}
           <h3 className={`mt-2 text-lg font-semibold md:text-xl ${compact ? "min-h-[3.25rem]" : ""}`}>{c.title}</h3>
           {c.text && <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">{c.text}</p>}
         </Glass>
